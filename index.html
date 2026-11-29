@@ -1,1363 +1,1660 @@
 <!DOCTYPE html>
-<html lang="ro" class="scroll-smooth">
+<html lang="ro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PixiForge — 3D Printing • Personalizări • Cadouri Handmade</title>
-  <meta name="description" content="PixiForge — Atelier de printare 3D, personalizări și cadouri handmade în Sânnicolau Mare. Claudia Miculescu. Hai să creăm ceva frumos împreună." />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <title>PixiForge — 3D Printing • Personalizări • Handmade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    /**
-     * Configurația temei unificate "Alchimia Luminii și a Forjei" (Warm Foundry & Gilded Atelier):
-     * - Bază cald-întunecată de cărbune catifelat (#120E0C) și bronz adânc (#1A1411)
-     * - Suprafețe luminoase de fildeș auriu-crem (#F7F1E3) și crem cald (#EFE5D1)
-     * - Străluciri aurii calde (#E5B559), verde salvie (#5C7052) și scântei de jar/cupru (#F27D26)
-     */
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            foundry: {
-              charcoal: '#120E0C',
-              bronzeDeep: '#1A1411',
-              surface: '#231B16',
-              surfaceLight: '#2D231C',
-              border: '#3D2F26'
-            },
-            ivory: {
-              gilded: '#F7F1E3',
-              cream: '#EFE5D1',
-              warm: '#E4D6BC',
-              ink: '#241B15',
-              muted: '#69584B'
-            },
-            alchemy: {
-              gold: '#E5B559',
-              goldBright: '#F4CE7A',
-              copper: '#F27D26',
-              ember: '#D95D1E',
-              sage: '#5C7052',
-              sageSoft: '#7A916E'
-            }
-          },
-          fontFamily: {
-            display: ['"Cinzel"', 'Georgia', 'serif'],
-            poetic: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
-          },
-          boxShadow: {
-            'gilded-glow': '0 0 40px rgba(229, 181, 89, 0.22), 0 18px 45px -12px rgba(0, 0, 0, 0.65)',
-            'copper-glow': '0 10px 30px -8px rgba(242, 125, 38, 0.35)',
-            'ivory-card': '0 18px 42px -16px rgba(18, 14, 12, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.85)',
-            'foundry-card': '0 20px 45px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(229, 181, 89, 0.14)'
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Fundal unificat cu căldură de forjă, aur alchimic și grilă fină difuză */
+    :root {
+      --bg: #0a0a0c;
+      --bg-card: #121216;
+      --bg-card-hover: #18181e;
+      --orange: #f97316;
+      --orange-bright: #fb923c;
+      --orange-glow: rgba(249, 115, 22, 0.35);
+      --text: #f5f5f5;
+      --text-muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.08);
+      --grid: rgba(255, 255, 255, 0.03);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #120E0C;
-      color: #F7F1E3;
-      background-image:
-        radial-gradient(circle at 22% 14%, rgba(229, 181, 89, 0.14), transparent 42%),
-        radial-gradient(circle at 78% 22%, rgba(242, 125, 38, 0.13), transparent 46%),
-        radial-gradient(circle at 50% 62%, rgba(92, 112, 82, 0.08), transparent 55%),
-        linear-gradient(to right, rgba(229, 181, 89, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(229, 181, 89, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* Gradient auriu-cupru pentru titluri cheie */
-    .text-alchemy-gradient {
-      background: linear-gradient(125deg, #F4CE7A 0%, #E5B559 45%, #F27D26 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    /* Grid background */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    /* Buton principal cu luciu alchimic */
-    .btn-alchemy {
-      background: linear-gradient(135deg, #E5B559 0%, #F27D26 100%);
-      color: #120E0C;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-      box-shadow: 0 8px 26px -6px rgba(242, 125, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-    .btn-alchemy:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-      box-shadow: 0 14px 34px -6px rgba(229, 181, 89, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    /* Particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
 
-    /* Animație fină de levitație pentru emblema centrală */
-    @keyframes floatEmblem {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-    .animate-float-emblem {
-      animation: floatEmblem 5.5s ease-in-out infinite;
-    }
-
-    /* Tranziție fluidă a barelor pentru proprietățile materialelor */
-    .spec-fill {
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: float 12s infinite ease-in-out;
     }
 
-    /* Ascunderea cardurilor filtrate în galerie */
-    .gallery-item.is-hidden {
-      display: none;
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+      50% { transform: translateY(-40px) translateX(20px); opacity: 0.7; }
     }
 
-    /* Scrollbar discret în tonurile forjei */
-    ::-webkit-scrollbar {
-      width: 10px;
+    /* Layout helpers */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
     }
-    ::-webkit-scrollbar-track {
-      background: #120E0C;
+
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 0;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #3D2F26;
+
+    /* ========== HEADER ========== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 12, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #1a1a1e, #0f0f12);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .logo-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .logo-text strong {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .logo-badge {
+      font-size: 0.6rem;
+      background: var(--orange);
+      color: #000;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #000;
+      box-shadow: 0 0 20px var(--orange-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px var(--orange-glow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 100px 0 80px;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .sys-info {
+      font-family: ui-monospace, 'Cascadia Code', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      color: var(--orange);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 2px solid #120E0C;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #E5B559;
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .accent {
+      color: var(--orange);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 22px;
+      min-width: 120px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .stat-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero visual card */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .model-card {
+      background: linear-gradient(160deg, #15151a 0%, #0d0d10 100%);
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      border-radius: 20px;
+      padding: 28px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 0 60px rgba(249, 115, 22, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .model-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(249, 115, 22, 0.15), transparent 60%);
+      pointer-events: none;
+    }
+
+    .model-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .model-header .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .model-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0 28px;
+    }
+
+    .anvil {
+      width: 140px;
+      height: 140px;
+      position: relative;
+    }
+
+    .anvil svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 20px rgba(249, 115, 22, 0.4));
+    }
+
+    .model-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .model-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .model-footer .status {
+      color: #4ade80;
+    }
+
+    /* ========== SERVICES ========== */
+    .section-label {
+      font-size: 0.75rem;
+      color: var(--orange);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .section-title .accent {
+      color: var(--orange);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .service-card:hover {
+      border-color: rgba(249, 115, 22, 0.4);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .service-card.popular {
+      border-color: rgba(249, 115, 22, 0.5);
+    }
+
+    .service-card .popular-badge {
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      background: var(--orange);
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(249, 115, 22, 0.12);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      color: var(--orange);
+    }
+
+    .service-mod {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, monospace;
+      margin-bottom: 8px;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .service-list {
+      list-style: none;
+    }
+
+    .service-list li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 4px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .service-list li::before {
+      content: '▸';
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .service-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .service-actions .btn {
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* ========== MATERIALS ========== */
+    .materials-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .material-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .material-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .material-item:hover,
+    .material-item.active {
+      border-color: rgba(249, 115, 22, 0.5);
+      background: rgba(249, 115, 22, 0.08);
+    }
+
+    .material-item .num {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, monospace;
+    }
+
+    .material-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .material-item small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .material-detail {
+      background: var(--bg-card);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .material-detail .spec {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, monospace;
+      margin-bottom: 8px;
+    }
+
+    .material-detail h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .material-detail .temp {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.12);
+      color: var(--orange);
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .material-detail p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .bar-label span:last-child {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--orange-bright));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .apps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .apps span {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== PORTFOLIO ========== */
+    .portfolio-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active,
+    .tab:hover {
+      background: var(--orange);
+      color: #000;
+      border-color: var(--orange);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(249, 115, 22, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .project-preview {
+      height: 160px;
+      background: linear-gradient(160deg, #1a1a20, #0e0e12);
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .project-preview .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: var(--orange);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .project-preview svg,
+    .project-preview .icon-placeholder {
+      width: 64px;
+      height: 64px;
+      opacity: 0.85;
+      color: var(--orange);
+    }
+
+    .project-body {
+      padding: 20px;
+    }
+
+    .project-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .project-body a {
+      color: var(--orange);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .project-body a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== HOW IT WORKS ========== */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .step-card:hover {
+      border-color: rgba(249, 115, 22, 0.4);
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== CONTACT ========== */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 32px;
+    }
+
+    .contact-info {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .contact-person {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-row .icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(249, 115, 22, 0.1);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .contact-quote {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group label .req {
+      color: var(--orange);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a1a1aa' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    .upload-zone {
+      border: 2px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 20px;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--orange);
+      background: rgba(249, 115, 22, 0.05);
+    }
+
+    .upload-zone svg {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 8px;
+      color: var(--orange);
+    }
+
+    .form-submit {
+      width: 100%;
+      justify-content: center;
+      padding: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-brand strong {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .footer-brand span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-quote {
+      color: var(--orange);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--orange);
+    }
+
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .materials-layout,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .steps,
+      .service-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 60px 0 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-alchemy-gold selection:text-foundry-charcoal">
+<body>
+  <div class="grid-bg"></div>
+  <div class="particles" id="particles"></div>
 
-  <!-- ==================== 1. BARA DE NAVIGARE ==================== -->
-  <header class="sticky top-0 z-50 bg-foundry-charcoal/85 backdrop-blur-md border-b border-foundry-border/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
-      <!-- Brand PixiForge -->
-      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
-        <div class="w-10 h-10 rounded-full bg-foundry-surface border border-alchemy-gold/50 flex items-center justify-center shadow-copper-glow group-hover:border-alchemy-goldBright transition">
-          <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <polygon points="24,6 35,12.5 24,19 13,12.5" stroke="#F4CE7A" stroke-width="1.8" fill="rgba(229,181,89,0.16)" />
-            <polygon points="13,12.5 24,19 24,31 13,24.5" stroke="#E5B559" stroke-width="1.5" fill="rgba(242,125,38,0.12)" />
-            <polygon points="35,12.5 24,19 24,31 35,24.5" stroke="#F27D26" stroke-width="1.5" fill="rgba(242,125,38,0.2)" />
-            <path d="M11 37 H37 L34.5 41 H13.5 Z" fill="#E5B559" />
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.8">
+            <path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/>
+            <path d="M12 8v4l3 2"/>
           </svg>
         </div>
-        <div>
-          <span class="font-display text-lg sm:text-xl font-bold tracking-wider text-ivory-gilded block leading-none">
-            Pixi<span class="text-alchemy-gradient">Forge</span>
-          </span>
-          <span class="font-mono text-[10px] tracking-[0.16em] text-ivory-gilded/65 uppercase block mt-1">
-            3D Printing • Personalizări • Cadouri Handmade
-          </span>
+        <div class="logo-text">
+          <strong>PIXIFORGE <span class="logo-badge">3D.LAB</span></strong>
+          <span>3D PRINTING · PERSONALIZĂRI · HANDMADE</span>
         </div>
       </a>
-
-      <!-- Navigare desktop -->
-      <nav aria-label="Navigare principală" class="hidden lg:flex items-center gap-7 text-sm text-ivory-gilded/80">
-        <a href="#universuri" class="hover:text-alchemy-goldBright transition-colors">Două Fețe, Un Singur Atelier</a>
-        <a href="#creativ-pixi" class="hover:text-alchemy-goldBright transition-colors">Creații Pixi</a>
-        <a href="#forja-3d" class="hover:text-alchemy-goldBright transition-colors">Forja 3D &amp; Materiale</a>
-        <a href="#portofoliu" class="hover:text-alchemy-goldBright transition-colors">Portofoliu</a>
-        <a href="#proces" class="hover:text-alchemy-goldBright transition-colors">Cum Lucrăm</a>
-        <a href="#contact" class="hover:text-alchemy-goldBright transition-colors">Contact</a>
-      </nav>
-
-      <!-- Acțiuni dreapta + buton meniu mobil -->
-      <div class="flex items-center gap-2.5">
-        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full btn-alchemy font-semibold text-xs sm:text-sm">
-          <span>Cere Ofertă</span>
-          <span>&rarr;</span>
-        </a>
-
-        <button id="mobile-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl bg-foundry-surface border border-foundry-border text-ivory-gilded hover:border-alchemy-gold transition">
-          <svg id="burger-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Meniu mobil -->
-    <div id="mobile-drawer" class="hidden lg:hidden bg-foundry-bronzeDeep/95 backdrop-blur-md border-b border-foundry-border px-4 py-5 space-y-2 text-sm">
-      <a href="#universuri" class="mobile-link block px-4 py-2.5 rounded-xl text-ivory-gilded/90 hover:bg-foundry-surface hover:text-alchemy-goldBright">Două Fețe, Un Singur Atelier</a>
-      <a href="#creativ-pixi" class="mobile-link block px-4 py-2.5 rounded-xl text-ivory-gilded/90 hover:bg-foundry-surface hover:text-alchemy-goldBright">Creații Pixi (Figurine, Litofanii, Handmade)</a>
-      <a href="#forja-3d" class="mobile-link block px-4 py-2.5 rounded-xl text-ivory-gilded/90 hover:bg-foundry-surface hover:text-alchemy-goldBright">Forja 3D &amp; Materiale</a>
-      <a href="#portofoliu" class="mobile-link block px-4 py-2.5 rounded-xl text-ivory-gilded/90 hover:bg-foundry-surface hover:text-alchemy-goldBright">Portofoliu</a>
-      <a href="#proces" class="mobile-link block px-4 py-2.5 rounded-xl text-ivory-gilded/90 hover:bg-foundry-surface hover:text-alchemy-goldBright">Cum Lucrăm</a>
-      <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-ivory-gilded/90 hover:bg-foundry-surface hover:text-alchemy-goldBright">Contact &amp; Cerere Ofertă</a>
+      <ul class="nav-links">
+        <li><a href="#servicii">Servicii</a></li>
+        <li><a href="#materiale">Materiale & Tehnologie</a></li>
+        <li><a href="#portofoliu">Portofoliu</a></li>
+        <li><a href="#proces">Proces</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary">⚡ CERE OFERTĂ</a>
     </div>
   </header>
 
-  <!-- ==================== 2. SECȚIUNEA HERO SPECTACULOASĂ ==================== -->
-  <section id="hero" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
-    <!-- Canvas particule fine: scântei calde de cupru și praf auriu de zână -->
-    <canvas id="alchemy-particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-    <!-- Halouri luminoase difuze -->
-    <div aria-hidden="true" class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-alchemy-gold/12 blur-3xl pointer-events-none"></div>
-    <div aria-hidden="true" class="absolute bottom-0 right-1/5 w-[28rem] h-[28rem] rounded-full bg-alchemy-copper/14 blur-3xl pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-        <!-- Coloana Stângă: Mesajul Principal -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-foundry-surface/90 border border-alchemy-gold/40 text-alchemy-goldBright text-xs font-medium tracking-wider uppercase mb-6 shadow-copper-glow">
-            <span class="w-2 h-2 rounded-full bg-alchemy-copper animate-pulse"></span>
-            <span>Alchimia Luminii și a Forjei • Sânnicolau Mare</span>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory-gilded leading-[1.12] tracking-tight mb-5">
-            Unde magia <span class="text-alchemy-gradient">Pixi</span> întâlnește forța <span class="text-alchemy-gradient">Forge</span>
-          </h1>
-
-          <p class="font-poetic italic text-2xl sm:text-3xl text-alchemy-goldBright/95 mb-5">
-            „Hai să creăm ceva frumos împreună”
-          </p>
-
-          <p class="text-base sm:text-lg text-ivory-gilded/80 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-            La <strong class="text-ivory-gilded font-semibold">PixiForge</strong>, fiecare idee capătă substanță: de la figurine delicate, lămpi litofanie și cadouri handmade încărcate de poveste, până la prototipuri funcționale și piese tehnice printate 3D cu precizie.
-          </p>
-
-          <!-- Butoane CTA -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
-            <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-full btn-alchemy font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2">
-              <span>Cere o Ofertă Personalizată</span>
-              <span>&rarr;</span>
-            </a>
-            <a href="#portofoliu" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-foundry-surface/85 hover:bg-foundry-surfaceLight text-ivory-gilded border border-alchemy-gold/35 hover:border-alchemy-gold font-medium text-sm sm:text-base transition inline-flex items-center justify-center gap-2">
-              <span>Explorează Portofoliul</span>
-            </a>
-          </div>
-
-          <!-- Etichete de încredere -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-ivory-gilded/70 font-mono">
-            <span class="flex items-center gap-2">
-              <span class="text-alchemy-gold">✦</span> 3D Printing FDM &amp; Rășină UV
-            </span>
-            <span class="flex items-center gap-2">
-              <span class="text-alchemy-copper">◈</span> Piese Tehnice &amp; Cadouri Unicat
-            </span>
-            <span class="flex items-center gap-2">
-              <span class="text-alchemy-sageSoft">✿</span> Finisaje Atenție la Detaliu
-            </span>
-          </div>
-        </div>
-
-        <!-- Coloana Dreaptă: Emblema Centrală Unificatoare (Zânele cu baghete, Cubul 3D și Nicovala) -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="animate-float-emblem w-full max-w-md rounded-3xl p-1 bg-gradient-to-br from-alchemy-gold/55 via-foundry-border to-alchemy-copper/55 shadow-gilded-glow">
-            <div class="rounded-[1.4rem] bg-gradient-to-b from-foundry-surfaceLight/95 via-foundry-bronzeDeep to-foundry-charcoal p-6 sm:p-8 border border-alchemy-gold/25">
-              <div class="flex items-center justify-between text-[11px] font-mono text-ivory-gilded/60 pb-3 mb-3 border-b border-foundry-border/70">
-                <span>PIXIFORGE // EMBLEM</span>
-                <span class="text-alchemy-goldBright">LUMINA + FORJA</span>
-              </div>
-
-              <svg viewBox="0 0 360 290" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema PixiForge unind două zâne cu baghete, un cub 3D și o nicovală">
-                <defs>
-                  <radialGradient id="emblemAura" cx="50%" cy="48%" r="52%">
-                    <stop offset="0%" stop-color="#F4CE7A" stop-opacity="0.34" />
-                    <stop offset="55%" stop-color="#F27D26" stop-opacity="0.14" />
-                    <stop offset="100%" stop-color="#120E0C" stop-opacity="0" />
-                  </radialGradient>
-                  <linearGradient id="goldAnvilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#F7F1E3" />
-                    <stop offset="45%" stop-color="#E5B559" />
-                    <stop offset="100%" stop-color="#B86B24" />
-                  </linearGradient>
-                  <linearGradient id="sageWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#F4CE7A" />
-                    <stop offset="100%" stop-color="#7A916E" />
-                  </linearGradient>
-                </defs>
-
-                <!-- Aură caldă unificatoare -->
-                <circle cx="180" cy="142" r="122" fill="url(#emblemAura)" />
-                <circle cx="180" cy="142" r="106" stroke="#E5B559" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 6" />
-
-                <!-- Cub 3D alchimic deasupra nicovalei -->
-                <g transform="translate(180, 74)">
-                  <polygon points="0,-32 34,-14 0,4 -34,-14" fill="rgba(244,206,122,0.22)" stroke="#F4CE7A" stroke-width="2" />
-                  <polygon points="-34,-14 0,4 0,40 -34,22" fill="rgba(229,181,89,0.12)" stroke="#E5B559" stroke-width="1.6" />
-                  <polygon points="34,-14 0,4 0,40 34,22" fill="rgba(242,125,38,0.2)" stroke="#F27D26" stroke-width="1.6" />
-                  <!-- Straturi 3D fine -->
-                  <line x1="-34" y1="-2" x2="0" y2="16" stroke="#F4CE7A" stroke-opacity="0.6" stroke-width="1" />
-                  <line x1="34" y1="-2" x2="0" y2="16" stroke="#F4CE7A" stroke-opacity="0.6" stroke-width="1" />
-                  <circle cx="0" cy="-14" r="3.5" fill="#F7F1E3" />
-                </g>
-
-                <!-- Zâna din stânga (Pixi) cu baghetă -->
-                <g transform="translate(74, 105)">
-                  <path d="M18 24 C -2 6, -16 18, 10 30 Z" fill="url(#sageWingGrad)" fill-opacity="0.32" stroke="#F4CE7A" stroke-width="1.3" />
-                  <path d="M16 32 C -2 32, -8 46, 14 40 Z" fill="rgba(122,145,110,0.25)" stroke="#7A916E" stroke-width="1.2" />
-                  <circle cx="21" cy="16" r="5" fill="#F7F1E3" />
-                  <path d="M21 22 L13 50 L29 50 Z" fill="#F7F1E3" />
-                  <!-- Baghetă magică spre cubul 3D -->
-                  <line x1="26" y1="26" x2="64" y2="4" stroke="#F4CE7A" stroke-width="1.8" stroke-linecap="round" />
-                  <path d="M66 -2 L68 3 L73 5 L68 7 L66 12 L64 7 L59 5 L64 3 Z" fill="#F4CE7A" />
-                </g>
-
-                <!-- Zâna din dreapta (Pixi) cu baghetă -->
-                <g transform="translate(264, 105)">
-                  <path d="M4 24 C 24 6, 38 18, 12 30 Z" fill="url(#sageWingGrad)" fill-opacity="0.32" stroke="#F4CE7A" stroke-width="1.3" />
-                  <path d="M6 32 C 24 32, 30 46, 8 40 Z" fill="rgba(122,145,110,0.25)" stroke="#7A916E" stroke-width="1.2" />
-                  <circle cx="1" cy="16" r="5" fill="#F7F1E3" />
-                  <path d="M1 22 L-7 50 L9 50 Z" fill="#F7F1E3" />
-                  <!-- Baghetă magică spre cubul 3D -->
-                  <line x1="-4" y1="26" x2="-42" y2="4" stroke="#F4CE7A" stroke-width="1.8" stroke-linecap="round" />
-                  <path d="M-44 -2 L-42 3 L-37 5 L-42 7 L-44 12 L-46 7 L-51 5 L-46 3 Z" fill="#F4CE7A" />
-                </g>
-
-                <!-- Nicovala forjei (Forge) -->
-                <g transform="translate(180, 204)">
-                  <path d="M-58 -16 H 52 C 62 -16 74 -22 82 -28 C 66 -28 56 -26 46 -26 H -40 C -52 -26 -64 -22 -72 -16 H -58 Z" fill="url(#goldAnvilGrad)" />
-                  <line x1="-50" y1="-26" x2="48" y2="-26" stroke="#F7F1E3" stroke-width="1.6" stroke-linecap="round" />
-                  <path d="M-30 -16 H 30 L 22 10 H -22 L -30 -16 Z" fill="#5C7052" stroke="#E5B559" stroke-width="1.1" />
-                  <path d="M-44 18 C -44 12 -36 10 -22 10 H 22 C 36 10 44 12 44 18 V 23 H -44 V 18 Z" fill="#F7F1E3" />
-                </g>
-
-                <!-- Scântei fine -->
-                <circle cx="180" cy="22" r="2.2" fill="#F4CE7A" />
-                <circle cx="128" cy="44" r="1.6" fill="#F27D26" />
-                <circle cx="232" cy="44" r="1.6" fill="#F27D26" />
-              </svg>
-
-              <div class="text-center pt-3 border-t border-foundry-border/70">
-                <p class="font-display text-lg font-semibold tracking-wider text-ivory-gilded">
-                  PixiForge
-                </p>
-                <p class="font-poetic italic text-base text-alchemy-goldBright">
-                  Din imaginație și precizie, în formă reală
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 3. DOUĂ DIRECȚII COMPLEMENTARE (TRANZIȚIE UNITARĂ) ==================== -->
-  <section id="universuri" class="py-16 sm:py-24 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="font-mono text-xs uppercase tracking-[0.22em] text-alchemy-gold block mb-2">
-          // UN SINGUR ATELIER, DOUĂ VALENȚE
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory-gilded mb-3">
-          Creativitate &amp; Inginerie în Armonie
-        </h2>
-        <p class="text-ivory-gilded/75 text-sm sm:text-base leading-relaxed">
-          Nu separăm arta de tehnologie: folosim aceeași rigoare a printării 3D atât pentru cadouri delicate cu suflet, cât și pentru piese durabile menite să reziste.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Direcția Pixi: suprafață caldă de fildeș auriu-crem integrată pe fundalul întunecat -->
-        <div class="rounded-3xl bg-gradient-to-br from-ivory-gilded via-ivory-cream to-ivory-warm text-ivory-ink p-8 sm:p-10 shadow-ivory-card border border-alchemy-gold/60 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-5">
-              <span class="px-3.5 py-1 rounded-full bg-alchemy-sage/15 text-alchemy-sage font-semibold text-xs uppercase tracking-wider border border-alchemy-sage/30">
-                ✦ Direcția Pixi • Creativ &amp; Cadouri
-              </span>
-              <span class="font-poetic italic text-lg text-ivory-muted">Farmec &amp; Finețe</span>
-            </div>
-
-            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ivory-ink mb-3">
-              Cadouri Handmade, Figurine &amp; Litofanii
-            </h3>
-            <p class="text-ivory-muted text-sm sm:text-base leading-relaxed mb-6">
-              Ideală când cauți un dar memorabil, o lampă litofanie cu fotografia celor dragi, o figurină detaliată sau un obiect personalizat cu nume și mesaj.
-            </p>
-
-            <ul class="space-y-2.5 text-sm text-ivory-ink/90 mb-8">
-              <li class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-alchemy-sage"></span>
-                <span>Lămpi litofanie 3D iluminate cald din fotografiile tale</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-alchemy-gold"></span>
-                <span>Figurine, miniaturi și decorațiuni cu detalii fine</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-alchemy-copper"></span>
-                <span>Personalizări și cadouri handmade unicat</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#creativ-pixi" class="px-5 py-2.5 rounded-full bg-ivory-ink hover:bg-alchemy-sage text-ivory-gilded text-sm font-medium transition">
-              Vezi Creațiile Pixi
-            </a>
-            <button type="button" onclick="selectOfferRealm('Creații Pixi (Figurine, Litofanii, Cadouri Handmade)')" class="px-5 py-2.5 rounded-full bg-white/70 hover:bg-white text-ivory-ink border border-ivory-ink/20 text-sm font-medium transition cursor-pointer">
-              Comandă un cadou
-            </button>
-          </div>
-        </div>
-
-        <!-- Direcția Forge: suprafață cald-întunecată de bronz adânc cu accente de cupru și aur -->
-        <div class="rounded-3xl bg-gradient-to-br from-foundry-surfaceLight via-foundry-surface to-foundry-bronzeDeep text-ivory-gilded p-8 sm:p-10 shadow-foundry-card border border-alchemy-copper/45 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-5">
-              <span class="px-3.5 py-1 rounded-full bg-alchemy-copper/15 text-alchemy-goldBright font-mono text-xs uppercase tracking-wider border border-alchemy-copper/40">
-                ◈ Direcția Forge • Tehnic &amp; 3D
-              </span>
-              <span class="font-mono text-xs text-alchemy-copper">PRECIZIE // 0.1MM</span>
-            </div>
-
-            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ivory-gilded mb-3">
-              Prototipuri, Piese Tehnice &amp; Materiale 3D
-            </h3>
-            <p class="text-ivory-gilded/75 text-sm sm:text-base leading-relaxed mb-6">
-              Ideală când ai nevoie de o piesă de schimb rezistentă, o carcasă pe măsură, un prototip rapid sau o serie mică printată din materiale adaptate solicitărilor.
-            </p>
-
-            <ul class="space-y-2.5 text-sm text-ivory-gilded/85 mb-8">
-              <li class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-alchemy-copper"></span>
-                <span>Piese de schimb, suporturi, cleme și carcase funcționale</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-alchemy-gold"></span>
-                <span>Materiale variate: PETG, ABS, ASA, TPU, PLA+ și Rășină UV</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-alchemy-sageSoft"></span>
-                <span>De la un singur exemplar la serii mici personalizate</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#forja-3d" class="px-5 py-2.5 rounded-full btn-alchemy font-semibold text-sm">
-              Explorează Forja 3D
-            </a>
-            <button type="button" onclick="selectOfferRealm('Forja 3D (Prototipuri, Piese Tehnice, Personalizări)')" class="px-5 py-2.5 rounded-full bg-foundry-charcoal/80 hover:bg-foundry-charcoal text-alchemy-goldBright border border-alchemy-gold/35 text-sm font-medium transition cursor-pointer">
-              Trimite fișier 3D
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 4. CREAȚII PIXI (FIGURINE, LITOFANII, CADOURI HANDMADE) ==================== -->
-  <section id="creativ-pixi" class="py-16 sm:py-24 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-alchemy-goldBright block mb-2">
-            // CREAȚII PIXI
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory-gilded">
-            Figurine, Litofanii &amp; Cadouri Handmade
-          </h2>
-        </div>
-        <p class="text-ivory-gilded/75 max-w-xl text-sm sm:text-base">
-          Fiecare piesă este gândită să aducă bucurie — fie că este un cadou simbolic, o decorațiune caldă sau o figurină plină de detalii.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        <!-- Card Pixi 1 -->
-        <article class="rounded-3xl bg-ivory-gilded text-ivory-ink p-7 border border-alchemy-gold/50 shadow-ivory-card hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-alchemy-gold/20 border border-alchemy-gold/50 flex items-center justify-center text-alchemy-ink mb-5">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-              </svg>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ivory-ink mb-2.5">Figurine &amp; Miniaturi</h3>
-            <p class="text-sm text-ivory-muted leading-relaxed mb-6">
-              Personaje, figurine de colecție și piese decorative cu detalii fine, printate cu grijă și pregătite să iasă în evidență pe raft sau birou.
-            </p>
-          </div>
-          <button type="button" onclick="prefillFromCard('Creații Pixi (Figurine, Litofanii, Cadouri Handmade)', 'Interesat de o figurină / piesă decorativă: ')" class="text-left text-xs font-semibold uppercase tracking-wider text-alchemy-sage hover:text-ivory-ink transition cursor-pointer">
-            Cere o figurină &rarr;
-          </button>
-        </article>
-
-        <!-- Card Pixi 2 -->
-        <article class="rounded-3xl bg-ivory-gilded text-ivory-ink p-7 border border-alchemy-gold/50 shadow-ivory-card hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-alchemy-copper/15 border border-alchemy-copper/40 flex items-center justify-center text-alchemy-ink mb-5">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-              </svg>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ivory-ink mb-2.5">Litofanii Luminoase</h3>
-            <p class="text-sm text-ivory-muted leading-relaxed mb-6">
-              Transformăm fotografiile tale în reliefuri 3D delicate care dezvăluie imaginea într-o lumină caldă și reconfortantă atunci când sunt aprinse.
-            </p>
-          </div>
-          <button type="button" onclick="prefillFromCard('Creații Pixi (Figurine, Litofanii, Cadouri Handmade)', 'Doresc o lampă litofanie din fotografie: ')" class="text-left text-xs font-semibold uppercase tracking-wider text-alchemy-sage hover:text-ivory-ink transition cursor-pointer">
-            Creează o litofanie &rarr;
-          </button>
-        </article>
-
-        <!-- Card Pixi 3 -->
-        <article class="rounded-3xl bg-ivory-gilded text-ivory-ink p-7 border border-alchemy-gold/50 shadow-ivory-card hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-alchemy-sage/15 border border-alchemy-sage/40 flex items-center justify-center text-alchemy-ink mb-5">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-              </svg>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ivory-ink mb-2.5">Cadouri Handmade &amp; Personalizări</h3>
-            <p class="text-sm text-ivory-muted leading-relaxed mb-6">
-              Brelocuri cu nume sau simboluri, plăcuțe personalizate, mărturii și cadouri lucrate cu grijă pentru aniversări, sărbători sau surprize spontane.
-            </p>
-          </div>
-          <button type="button" onclick="prefillFromCard('Creații Pixi (Figurine, Litofanii, Cadouri Handmade)', 'Îmi doresc un cadou handmade personalizat: ')" class="text-left text-xs font-semibold uppercase tracking-wider text-alchemy-sage hover:text-ivory-ink transition cursor-pointer">
-            Personalizează un dar &rarr;
-          </button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 5. FORJA 3D (PROTOTIPURI, PIESE TEHNICE & SELECTOR MATERIALE) ==================== -->
-  <section id="forja-3d" class="py-16 sm:py-24 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl bg-gradient-to-br from-foundry-surface via-foundry-bronzeDeep to-foundry-charcoal border border-foundry-border p-7 sm:p-11 lg:p-14 shadow-foundry-card">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-foundry-border">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-alchemy-copper block mb-2">
-              // FORJA 3D &amp; MATERIALE
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory-gilded">
-              Prototipuri, Piese Tehnice &amp; Precizie
-            </h2>
-          </div>
-          <p class="text-ivory-gilded/75 max-w-xl text-sm sm:text-base leading-relaxed">
-            Alegem materialul potrivit în funcție de solicitarea mecanică, temperatura de lucru, elasticitate sau nivelul de detaliu dorit.
-          </p>
-        </div>
-
-        <!-- 3 Carduri Tehnice -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <div class="rounded-2xl bg-foundry-charcoal/75 border border-foundry-border hover:border-alchemy-copper/60 p-6 transition">
-            <span class="font-mono text-xs text-alchemy-goldBright block mb-2">01 // REPARAȚII &amp; ÎNLOCUIRE</span>
-            <h3 class="font-display text-xl font-bold text-ivory-gilded mb-2">Piese de Schimb 3D</h3>
-            <p class="text-sm text-ivory-gilded/70 leading-relaxed mb-4">
-              Suporturi, cleme, roți dințate, capace și componente greu de înlocuit, realizate la dimensiunile cerute.
-            </p>
-            <button type="button" onclick="prefillFromCard('Forja 3D (Prototipuri, Piese Tehnice, Personalizări)', 'Am nevoie de o piesă de schimb printată 3D: ')" class="text-xs font-mono text-alchemy-copper hover:text-alchemy-goldBright transition cursor-pointer">
-              SOLICITĂ PIESĂ &rarr;
-            </button>
-          </div>
-
-          <div class="rounded-2xl bg-foundry-charcoal/75 border border-foundry-border hover:border-alchemy-copper/60 p-6 transition">
-            <span class="font-mono text-xs text-alchemy-goldBright block mb-2">02 // DEZVOLTARE</span>
-            <h3 class="font-display text-xl font-bold text-ivory-gilded mb-2">Prototipuri &amp; Carcase</h3>
-            <p class="text-sm text-ivory-gilded/70 leading-relaxed mb-4">
-              Carcase pentru module electronice, piese de test și modele funcționale pentru validarea rapidă a ideilor.
-            </p>
-            <button type="button" onclick="prefillFromCard('Forja 3D (Prototipuri, Piese Tehnice, Personalizări)', 'Doresc prototiparea / printarea unei carcase: ')" class="text-xs font-mono text-alchemy-copper hover:text-alchemy-goldBright transition cursor-pointer">
-              PROTOTIPEAZĂ &rarr;
-            </button>
-          </div>
-
-          <div class="rounded-2xl bg-foundry-charcoal/75 border border-foundry-border hover:border-alchemy-copper/60 p-6 transition">
-            <span class="font-mono text-xs text-alchemy-goldBright block mb-2">03 // LOTURI ADAPTATE</span>
-            <h3 class="font-display text-xl font-bold text-ivory-gilded mb-2">Personalizări &amp; Serii Mici</h3>
-            <p class="text-sm text-ivory-gilded/70 leading-relaxed mb-4">
-              Organizatoare, suporturi, etichete și serii mici adaptate nevoilor tale, fără costuri inițiale de matriță.
-            </p>
-            <button type="button" onclick="prefillFromCard('Forja 3D (Prototipuri, Piese Tehnice, Personalizări)', 'Solicit ofertă pentru o serie mică / personalizare tehnică: ')" class="text-xs font-mono text-alchemy-copper hover:text-alchemy-goldBright transition cursor-pointer">
-              CERE ESTIMARE &rarr;
-            </button>
-          </div>
-        </div>
-
-        <!-- Selector Interactiv de Materiale: PETG, ABS, ASA, TPU, PLA+, Rășină UV -->
-        <div class="rounded-2xl bg-foundry-charcoal/85 border border-foundry-border p-6 sm:p-8">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-foundry-border">
-            <div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-ivory-gilded">
-                Selector Interactiv de Materiale
-              </h3>
-              <p class="text-xs sm:text-sm text-ivory-gilded/70 mt-1">
-                Selectează materialul pentru a compara rezistența mecanică, comportamentul termic și finețea.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap gap-2" id="material-tabs" role="tablist" aria-label="Materiale disponibile">
-              <button type="button" data-mat="petg" class="mat-tab px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-gradient-to-r from-alchemy-gold to-alchemy-copper text-foundry-charcoal transition cursor-pointer">
-                PETG
-              </button>
-              <button type="button" data-mat="abs" class="mat-tab px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-foundry-surface text-ivory-gilded/80 border border-foundry-border hover:border-alchemy-gold/50 transition cursor-pointer">
-                ABS
-              </button>
-              <button type="button" data-mat="asa" class="mat-tab px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-foundry-surface text-ivory-gilded/80 border border-foundry-border hover:border-alchemy-gold/50 transition cursor-pointer">
-                ASA
-              </button>
-              <button type="button" data-mat="tpu" class="mat-tab px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-foundry-surface text-ivory-gilded/80 border border-foundry-border hover:border-alchemy-gold/50 transition cursor-pointer">
-                TPU
-              </button>
-              <button type="button" data-mat="pla" class="mat-tab px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-foundry-surface text-ivory-gilded/80 border border-foundry-border hover:border-alchemy-gold/50 transition cursor-pointer">
-                PLA+
-              </button>
-              <button type="button" data-mat="resin" class="mat-tab px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-foundry-surface text-ivory-gilded/80 border border-foundry-border hover:border-alchemy-gold/50 transition cursor-pointer">
-                Rășină UV
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7">
-              <span id="spec-tag" class="font-mono text-xs uppercase tracking-widest text-alchemy-goldBright block mb-1.5">
-                ECHILIBRU MECANIC &amp; DURABILITATE
-              </span>
-              <h4 id="spec-title" class="font-display text-2xl font-bold text-ivory-gilded mb-3">
-                PETG — Rezistență și tenacitate zilnică
-              </h4>
-              <p id="spec-desc" class="text-sm sm:text-base text-ivory-gilded/80 leading-relaxed mb-5">
-                Foarte apreciat pentru piese funcționale, suporturi și componente supuse solicitărilor uzuale. Oferă o bună aderență între straturi și rezistență sporită la șocuri față de PLA obișnuit.
-              </p>
-              <div class="text-xs sm:text-sm text-ivory-gilded/75 bg-foundry-surface/70 px-4 py-3 rounded-xl border border-foundry-border/80">
-                <span class="font-mono text-alchemy-copper font-semibold">Recomandat pentru:</span>
-                <span id="spec-uses">Suporturi, carcase, piese de schimb funcționale și componente de uz zilnic.</span>
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 space-y-5 bg-foundry-surface/80 p-6 rounded-2xl border border-foundry-border font-mono text-xs">
-              <div>
-                <div class="flex justify-between mb-1.5">
-                  <span class="text-ivory-gilded/80">REZISTENȚĂ MECANICĂ</span>
-                  <span id="spec-mech-val" class="text-alchemy-goldBright font-semibold">84%</span>
-                </div>
-                <div class="w-full h-2 bg-foundry-charcoal rounded-full overflow-hidden">
-                  <div id="spec-mech-bar" class="spec-fill h-full bg-gradient-to-r from-alchemy-copper to-alchemy-goldBright rounded-full" style="width: 84%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between mb-1.5">
-                  <span class="text-ivory-gilded/80">REZISTENȚĂ TERMICĂ &amp; MEDIU</span>
-                  <span id="spec-temp-val" class="text-alchemy-goldBright font-semibold">76%</span>
-                </div>
-                <div class="w-full h-2 bg-foundry-charcoal rounded-full overflow-hidden">
-                  <div id="spec-temp-bar" class="spec-fill h-full bg-gradient-to-r from-alchemy-copper to-alchemy-goldBright rounded-full" style="width: 76%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between mb-1.5">
-                  <span class="text-ivory-gilded/80">FINEȚEA DETALIILOR</span>
-                  <span id="spec-fine-val" class="text-alchemy-goldBright font-semibold">78%</span>
-                </div>
-                <div class="w-full h-2 bg-foundry-charcoal rounded-full overflow-hidden">
-                  <div id="spec-fine-bar" class="spec-fill h-full bg-gradient-to-r from-alchemy-copper to-alchemy-goldBright rounded-full" style="width: 78%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 6. GALERIE / PORTOFOLIU CU FILTRE ==================== -->
-  <section id="portofoliu" class="py-16 sm:py-24 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-alchemy-gold block mb-2">
-          // SELECȚIE DE LUCRĂRI
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory-gilded mb-3">
-          Portofoliu PixiForge
-        </h2>
-        <p class="text-ivory-gilded/75 text-sm sm:text-base">
-          Filtrează lucrările după categorie pentru a vedea exemple din ambele lumi ale atelierului.
-        </p>
-      </div>
-
-      <!-- Butoane de filtrare -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" role="group" aria-label="Filtrare portofoliu">
-        <button type="button" data-filter="all" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold btn-alchemy transition cursor-pointer">
-          Toate
-        </button>
-        <button type="button" data-filter="cadouri" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-foundry-surface text-ivory-gilded/85 border border-foundry-border hover:border-alchemy-gold transition cursor-pointer">
-          Cadouri &amp; Figurine
-        </button>
-        <button type="button" data-filter="personalizari" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-foundry-surface text-ivory-gilded/85 border border-foundry-border hover:border-alchemy-gold transition cursor-pointer">
-          Personalizări
-        </button>
-        <button type="button" data-filter="tehnic" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-foundry-surface text-ivory-gilded/85 border border-foundry-border hover:border-alchemy-gold transition cursor-pointer">
-          Piese Tehnice &amp; Prototipuri
-        </button>
-      </div>
-
-      <!-- Grilă Portofoliu -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- Item 1: Cadouri & Figurine -->
-        <div class="gallery-item rounded-3xl overflow-hidden bg-ivory-gilded text-ivory-ink border border-alchemy-gold/50 shadow-ivory-card group" data-cat="cadouri">
-          <div class="h-52 bg-gradient-to-br from-ivory-cream via-ivory-gilded to-alchemy-gold/25 flex items-center justify-center p-6 border-b border-alchemy-gold/30 relative">
-            <svg class="w-32 h-32 group-hover:scale-105 transition duration-300" viewBox="0 0 140 140" fill="none">
-              <ellipse cx="70" cy="114" rx="34" ry="8" fill="#E5B559" fill-opacity="0.35" />
-              <path d="M70 22 L92 60 L82 106 L58 106 L48 60 Z" fill="#241B15" />
-              <path d="M70 22 L70 106 L48 60 Z" fill="#5C7052" fill-opacity="0.65" />
-              <path d="M70 22 L92 60 L70 106 Z" fill="#E5B559" fill-opacity="0.45" />
-              <circle cx="70" cy="56" r="4.5" fill="#F4CE7A" />
-            </svg>
-            <span class="absolute top-4 left-4 text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-ivory-ink text-ivory-gilded">
-              CADOURI &amp; FIGURINE
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-lg font-bold text-ivory-ink mb-1.5">Figurine &amp; Statuete Detaliate</h3>
-            <p class="text-sm text-ivory-muted leading-relaxed">
-              Piese decorative și figurine lucrate cu atenție la proporții și detalii fine.
-            </p>
-          </div>
-        </div>
-
-        <!-- Item 2: Cadouri & Figurine -->
-        <div class="gallery-item rounded-3xl overflow-hidden bg-ivory-gilded text-ivory-ink border border-alchemy-gold/50 shadow-ivory-card group" data-cat="cadouri">
-          <div class="h-52 bg-gradient-to-br from-ivory-cream via-ivory-gilded to-alchemy-copper/20 flex items-center justify-center p-6 border-b border-alchemy-gold/30 relative">
-            <svg class="w-32 h-32 group-hover:scale-105 transition duration-300" viewBox="0 0 140 140" fill="none">
-              <circle cx="70" cy="68" r="42" fill="#F4CE7A" fill-opacity="0.35" />
-              <rect x="42" y="36" width="56" height="66" rx="8" fill="#FAF7F0" stroke="#241B15" stroke-width="2" />
-              <path d="M50 88 L64 68 L75 79 L86 60 L90 88 Z" fill="#5C7052" fill-opacity="0.55" />
-              <circle cx="82" cy="50" r="4.5" fill="#F27D26" />
-              <rect x="38" y="102" width="64" height="10" rx="4" fill="#241B15" />
-            </svg>
-            <span class="absolute top-4 left-4 text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-ivory-ink text-ivory-gilded">
-              CADOURI &amp; FIGURINE
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-lg font-bold text-ivory-ink mb-1.5">Lămpi Litofanie Foto</h3>
-            <p class="text-sm text-ivory-muted leading-relaxed">
-              Amintiri transformate în lumină caldă și relief 3D, ideale pentru cadouri de suflet.
-            </p>
-          </div>
-        </div>
-
-        <!-- Item 3: Personalizări -->
-        <div class="gallery-item rounded-3xl overflow-hidden bg-foundry-surface text-ivory-gilded border border-alchemy-gold/40 shadow-foundry-card group" data-cat="personalizari">
-          <div class="h-52 bg-gradient-to-br from-foundry-surfaceLight via-foundry-bronzeDeep to-foundry-charcoal flex items-center justify-center p-6 border-b border-foundry-border relative">
-            <svg class="w-32 h-32 group-hover:scale-105 transition duration-300" viewBox="0 0 140 140" fill="none">
-              <circle cx="34" cy="66" r="11" stroke="#E5B559" stroke-width="3" />
-              <circle cx="46" cy="70" r="4" fill="#F27D26" />
-              <rect x="48" y="50" width="68" height="38" rx="10" transform="rotate(8 48 50)" fill="#120E0C" stroke="#F4CE7A" stroke-width="2" />
-              <text x="81" y="77" text-anchor="middle" transform="rotate(8 81 77)" font-family="'Cinzel', serif" font-weight="700" font-size="11" fill="#F7F1E3">PIXI FORGE</text>
-            </svg>
-            <span class="absolute top-4 left-4 text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-alchemy-gold text-foundry-charcoal">
-              PERSONALIZĂRI
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-lg font-bold text-ivory-gilded mb-1.5">Brelocuri &amp; Plăcuțe Unicat</h3>
-            <p class="text-sm text-ivory-gilded/75 leading-relaxed">
-              Obiecte personalizate cu nume, inițiale sau detalii grafice în relief, realizate la comandă.
-            </p>
-          </div>
-        </div>
-
-        <!-- Item 4: Personalizări -->
-        <div class="gallery-item rounded-3xl overflow-hidden bg-foundry-surface text-ivory-gilded border border-alchemy-gold/40 shadow-foundry-card group" data-cat="personalizari">
-          <div class="h-52 bg-gradient-to-br from-foundry-surfaceLight via-foundry-bronzeDeep to-foundry-charcoal flex items-center justify-center p-6 border-b border-foundry-border relative">
-            <svg class="w-32 h-32 group-hover:scale-105 transition duration-300" viewBox="0 0 140 140" fill="none">
-              <path d="M46 38 H94 L87 76 C85 85 55 85 53 76 L46 38 Z" fill="#231B16" stroke="#F4CE7A" stroke-width="2" />
-              <rect x="64" y="83" width="12" height="15" fill="#F27D26" />
-              <rect x="48" y="98" width="44" height="12" rx="3" fill="#F7F1E3" />
-              <circle cx="70" cy="56" r="6" fill="#E5B559" />
-            </svg>
-            <span class="absolute top-4 left-4 text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-alchemy-gold text-foundry-charcoal">
-              PERSONALIZĂRI
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-lg font-bold text-ivory-gilded mb-1.5">Trofee &amp; Accente Personalizate</h3>
-            <p class="text-sm text-ivory-gilded/75 leading-relaxed">
-              Premii simbolice, suporturi tematice și piese personalizate pentru ocazii speciale.
-            </p>
-          </div>
-        </div>
-
-        <!-- Item 5: Piese Tehnice & Prototipuri -->
-        <div class="gallery-item rounded-3xl overflow-hidden bg-foundry-surface text-ivory-gilded border border-alchemy-copper/45 shadow-foundry-card group" data-cat="tehnic">
-          <div class="h-52 bg-gradient-to-br from-foundry-charcoal via-foundry-surface to-foundry-bronzeDeep flex items-center justify-center p-6 border-b border-foundry-border relative">
-            <svg class="w-32 h-32 group-hover:scale-105 transition duration-300" viewBox="0 0 140 140" fill="none">
-              <circle cx="70" cy="70" r="40" stroke="#E5B559" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4" />
-              <circle cx="70" cy="70" r="27" stroke="#F27D26" stroke-width="8" stroke-dasharray="9 5" />
-              <circle cx="70" cy="70" r="18" fill="#120E0C" stroke="#F4CE7A" stroke-width="2" />
-              <circle cx="70" cy="70" r="7" fill="#E5B559" />
-            </svg>
-            <span class="absolute top-4 left-4 text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-alchemy-copper text-foundry-charcoal">
-              PIESE TEHNICE
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-lg font-bold text-ivory-gilded mb-1.5">Componente &amp; Piese de Schimb</h3>
-            <p class="text-sm text-ivory-gilded/75 leading-relaxed">
-              Piese tehnice și înlocuitori funcționali printați din materiale rezistente la uzură.
-            </p>
-          </div>
-        </div>
-
-        <!-- Item 6: Piese Tehnice & Prototipuri -->
-        <div class="gallery-item rounded-3xl overflow-hidden bg-foundry-surface text-ivory-gilded border border-alchemy-copper/45 shadow-foundry-card group" data-cat="tehnic">
-          <div class="h-52 bg-gradient-to-br from-foundry-charcoal via-foundry-surface to-foundry-bronzeDeep flex items-center justify-center p-6 border-b border-foundry-border relative">
-            <svg class="w-32 h-32 group-hover:scale-105 transition duration-300" viewBox="0 0 140 140" fill="none">
-              <rect x="34" y="42" width="72" height="58" rx="9" fill="#120E0C" stroke="#E5B559" stroke-width="2" />
-              <rect x="44" y="52" width="52" height="38" rx="5" fill="#231B16" stroke="#F27D26" stroke-width="1.3" />
-              <circle cx="56" cy="64" r="3.5" fill="#F4CE7A" />
-              <circle cx="84" cy="64" r="3.5" fill="#5C7052" />
-              <line x1="52" y1="80" x2="88" y2="80" stroke="#F27D26" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <span class="absolute top-4 left-4 text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-alchemy-copper text-foundry-charcoal">
-              PROTOTIPURI
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-lg font-bold text-ivory-gilded mb-1.5">Carcase &amp; Prototipuri Funcționale</h3>
-            <p class="text-sm text-ivory-gilded/75 leading-relaxed">
-              Modele de test, carcase tehnice și suporturi proiectate pentru precizie și montaj curat.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 7. PAȘII DE LUCRU ==================== -->
-  <section id="proces" class="py-16 sm:py-24 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-alchemy-gold block mb-2">
-          // PROCES SIMPLU &amp; CLAR
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory-gilded">
-          Cum Lucrăm Împreună
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        <div class="rounded-3xl bg-foundry-surface/90 border border-foundry-border p-8 shadow-foundry-card">
-          <div class="w-12 h-12 rounded-2xl bg-alchemy-gold/15 border border-alchemy-gold/50 text-alchemy-goldBright font-mono font-bold text-lg flex items-center justify-center mb-5">
-            01
-          </div>
-          <h3 class="font-display text-xl font-bold text-ivory-gilded mb-2.5">
-            Ne trimiți ideea sau fișierul
-          </h3>
-          <p class="text-sm text-ivory-gilded/75 leading-relaxed">
-            Încarci un model 3D (.STL, .OBJ, .STEP), o fotografie sau ne descrii pe scurt ce piesă tehnică ori ce cadou îți dorești.
-          </p>
-        </div>
-
-        <div class="rounded-3xl bg-foundry-surface/90 border border-foundry-border p-8 shadow-foundry-card">
-          <div class="w-12 h-12 rounded-2xl bg-alchemy-copper/15 border border-alchemy-copper/50 text-alchemy-copper font-mono font-bold text-lg flex items-center justify-center mb-5">
-            02
-          </div>
-          <h3 class="font-display text-xl font-bold text-ivory-gilded mb-2.5">
-            Stabilim materialul și oferta
-          </h3>
-          <p class="text-sm text-ivory-gilded/75 leading-relaxed">
-            Alegem împreună materialul potrivit, culoarea și dimensiunile, iar tu primești o estimare clară înainte de a porni printarea.
-          </p>
-        </div>
-
-        <div class="rounded-3xl bg-foundry-surface/90 border border-foundry-border p-8 shadow-foundry-card">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-alchemy-gold to-alchemy-copper text-foundry-charcoal font-mono font-bold text-lg flex items-center justify-center mb-5">
-            03
-          </div>
-          <h3 class="font-display text-xl font-bold text-ivory-gilded mb-2.5">
-            Printăm, finisăm și livrăm
-          </h3>
-          <p class="text-sm text-ivory-gilded/75 leading-relaxed">
-            Proiectul prinde formă în atelierul PixiForge, este verificat și finisat cu grijă, apoi ajunge la tine pregătit de folosire sau oferit.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 8. CONTACT & FORMULAR CERERE OFERTĂ ==================== -->
-  <section id="contact" class="py-16 sm:py-24 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-alchemy-gold block mb-2">
-          // PORNEȘTE UN PROIECT
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory-gilded mb-3">
-          Contact &amp; Cerere Ofertă
-        </h2>
-        <p class="font-poetic italic text-xl sm:text-2xl text-alchemy-goldBright">
-          „Hai să creăm ceva frumos împreună”
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Card Date de Contact (Fildeș auriu-crem luminos & cald) -->
-        <div class="lg:col-span-5 rounded-3xl bg-gradient-to-b from-ivory-gilded to-ivory-cream text-ivory-ink p-7 sm:p-9 border border-alchemy-gold/60 shadow-ivory-card">
-          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-alchemy-sage block mb-2">
-            Atelier PixiForge
-          </span>
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-ivory-ink mb-1">
-            Claudia Miculescu
-          </h3>
-          <p class="text-sm text-ivory-muted mb-6">
-            Sânnicolau Mare • Livrare în toată țara
-          </p>
-
-          <div class="space-y-3.5 text-sm">
-            <a href="tel:0733829983" class="flex items-center justify-between p-4 rounded-2xl bg-white/75 hover:bg-white border border-alchemy-gold/30 transition group">
-              <div>
-                <span class="text-[11px] uppercase tracking-wider text-ivory-muted block">Telefon / WhatsApp</span>
-                <span class="font-semibold text-base text-ivory-ink group-hover:text-alchemy-sage transition">0733 829 983</span>
-              </div>
-              <span class="w-9 h-9 rounded-full bg-alchemy-sage/15 text-alchemy-sage flex items-center justify-center font-mono text-xs font-bold">
-                TEL
-              </span>
-            </a>
-
-            <a href="mailto:pixiforge@yahoo.com" class="flex items-center justify-between p-4 rounded-2xl bg-white/75 hover:bg-white border border-alchemy-gold/30 transition group">
-              <div class="min-w-0 pr-2">
-                <span class="text-[11px] uppercase tracking-wider text-ivory-muted block">Email</span>
-                <span class="font-semibold text-base text-ivory-ink group-hover:text-alchemy-sage transition truncate block">pixiforge@yahoo.com</span>
-              </div>
-              <span class="w-9 h-9 rounded-full bg-alchemy-gold/25 text-ivory-ink flex items-center justify-center font-mono text-xs font-bold shrink-0">
-                @
-              </span>
-            </a>
-
-            <a href="https://instagram.com/pixi_forge" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-white/75 hover:bg-white border border-alchemy-gold/30 transition group">
-              <div>
-                <span class="text-[11px] uppercase tracking-wider text-ivory-muted block">Instagram</span>
-                <span class="font-semibold text-base text-ivory-ink group-hover:text-alchemy-sage transition">@pixi_forge</span>
-              </div>
-              <span class="w-9 h-9 rounded-full bg-alchemy-copper/20 text-ivory-ink flex items-center justify-center font-mono text-xs font-bold">
-                IG
-              </span>
-            </a>
-          </div>
-
-          <div class="mt-7 pt-5 border-t border-alchemy-gold/30 flex items-center justify-between text-xs text-ivory-muted">
-            <span>3D Printing • Personalizări</span>
-            <span class="font-medium text-alchemy-sage">Cadouri Handmade</span>
-          </div>
-        </div>
-
-        <!-- Formular de Cerere Ofertă -->
-        <div class="lg:col-span-7 rounded-3xl bg-foundry-surface/95 border border-foundry-border p-7 sm:p-10 shadow-foundry-card">
-          <h3 class="font-display text-2xl font-bold text-ivory-gilded mb-2">
-            Trimite Detaliile Proiectului
-          </h3>
-          <p class="text-sm text-ivory-gilded/70 mb-6">
-            Spune-ne ce ai în minte și atașează un fișier 3D sau o fotografie dacă ai deja una.
-          </p>
-
-          <form id="pixiforge-quote-form" class="space-y-5" novalidate>
-            <!-- Direcția proiectului -->
-            <div>
-              <label for="offer-realm" class="block font-mono text-xs uppercase tracking-wider text-ivory-gilded/80 mb-2">
-                Tipul proiectului
-              </label>
-              <select id="offer-realm" name="realm" class="w-full px-4 py-3.5 rounded-2xl bg-foundry-charcoal border border-foundry-border text-sm text-ivory-gilded focus:outline-none focus:border-alchemy-gold">
-                <option value="Creații Pixi (Figurine, Litofanii, Cadouri Handmade)">Creații Pixi (Figurine, Litofanii, Cadouri Handmade)</option>
-                <option value="Forja 3D (Prototipuri, Piese Tehnice, Personalizări)">Forja 3D (Prototipuri, Piese Tehnice, Personalizări)</option>
-                <option value="Consultanță / Idee nouă">Consultanță / Idee nouă</option>
-              </select>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="offer-name" class="block font-mono text-xs uppercase tracking-wider text-ivory-gilded/80 mb-2">
-                  Numele tău <span class="text-alchemy-copper">*</span>
-                </label>
-                <input type="text" id="offer-name" name="name" required placeholder="Ex: Maria Popescu" class="w-full px-4 py-3.5 rounded-2xl bg-foundry-charcoal border border-foundry-border text-sm text-ivory-gilded placeholder:text-ivory-gilded/35 focus:outline-none focus:border-alchemy-gold" />
-              </div>
-
-              <div>
-                <label for="offer-contact" class="block font-mono text-xs uppercase tracking-wider text-ivory-gilded/80 mb-2">
-                  Telefon sau Email <span class="text-alchemy-copper">*</span>
-                </label>
-                <input type="text" id="offer-contact" name="contact" required placeholder="07xx xxx xxx sau email@exemplu.ro" class="w-full px-4 py-3.5 rounded-2xl bg-foundry-charcoal border border-foundry-border text-sm text-ivory-gilded placeholder:text-ivory-gilded/35 focus:outline-none focus:border-alchemy-gold" />
-              </div>
-            </div>
-
-            <div>
-              <label for="offer-message" class="block font-mono text-xs uppercase tracking-wider text-ivory-gilded/80 mb-2">
-                Descriere / Dimensiuni / Material dorit <span class="text-alchemy-copper">*</span>
-              </label>
-              <textarea id="offer-message" name="message" rows="4" required placeholder="Descrie piesa sau cadoul dorit, dimensiunile aproximative, culoarea, materialul sau cantitatea..." class="w-full px-4 py-3.5 rounded-2xl bg-foundry-charcoal border border-foundry-border text-sm text-ivory-gilded placeholder:text-ivory-gilded/35 focus:outline-none focus:border-alchemy-gold"></textarea>
-            </div>
-
-            <!-- Încărcare fișier 3D / foto -->
-            <div>
-              <label for="offer-file" class="block font-mono text-xs uppercase tracking-wider text-ivory-gilded/80 mb-2">
-                Atașează fișier 3D sau fotografie <span class="text-ivory-gilded/45">(opțional)</span>
-              </label>
-              <div class="rounded-2xl border border-dashed border-alchemy-gold/45 bg-foundry-charcoal/70 hover:border-alchemy-gold p-4 transition">
-                <input type="file" id="offer-file" name="file" accept=".stl,.obj,.step,.stp,.3mf,.jpg,.jpeg,.png,.webp" class="w-full text-xs text-ivory-gilded/75 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-alchemy-gold/20 file:text-alchemy-goldBright hover:file:bg-alchemy-gold/30 cursor-pointer" />
-                <p id="offer-file-info" class="hidden text-xs font-mono text-alchemy-goldBright mt-2"></p>
-                <p class="text-[11px] font-mono text-ivory-gilded/50 mt-1.5">
-                  Formate uzuale: .STL, .OBJ, .STEP, .3MF, .JPG, .PNG
-                </p>
-              </div>
-            </div>
-
-            <!-- Mesaj eroare -->
-            <div id="offer-error-box" class="hidden p-4 rounded-2xl bg-red-950/70 border border-red-500/45 text-red-200 text-xs sm:text-sm">
-              Te rugăm să completezi numele, datele de contact și descrierea proiectului.
-            </div>
-
-            <button type="submit" class="w-full py-4 px-6 rounded-full btn-alchemy font-semibold text-sm sm:text-base cursor-pointer">
-              Trimite Cererea de Ofertă
-            </button>
-
-            <!-- Mesaj confirmare -->
-            <div id="offer-success-box" class="hidden p-5 rounded-2xl bg-alchemy-sage/20 border border-alchemy-sageSoft/50 text-ivory-gilded text-xs sm:text-sm space-y-1.5">
-              <p class="font-semibold text-alchemy-goldBright">
-                Solicitarea ta a fost pregătită pentru PixiForge!
-              </p>
-              <p class="text-ivory-gilded/80 leading-relaxed">
-                Dacă aplicația de e-mail nu s-a deschis automat, ne poți trimite detaliile direct la <strong>pixiforge@yahoo.com</strong> sau ne poți contacta la <strong>0733 829 983</strong> (nu uita să atașezi manual fișierul 3D sau fotografia în e-mail).
-              </p>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 9. FOOTER ==================== -->
-  <footer class="border-t border-foundry-border/80 bg-foundry-charcoal py-10 text-xs text-ivory-gilded/65">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
       <div>
-        <span class="font-display text-base font-bold tracking-wider text-ivory-gilded">
-          Pixi<span class="text-alchemy-gradient">Forge</span>
-        </span>
-        <span class="block sm:inline sm:ml-2 font-mono text-[11px] text-ivory-gilded/55">
-          3D Printing • Personalizări • Cadouri Handmade
-        </span>
+        <div class="sys-info">
+          SYS // PIXIFORGE_CORE_V3<br />
+          LOC // 46.0717° N, 20.6294° E<br />
+          AXIS // X:0.00 Y:0.00 Z:0.00
+        </div>
+        <div class="badge">ATELIER DE PRODUCȚIE 3D · SÂNNICOLAU MARE</div>
+        <h1>Forjăm ideile tale în<br /><span class="accent">obiecte reale</span>, strat cu<br />strat.</h1>
+        <p>La PixiForge, precizia tehnologiei 3D se întâlnește cu măiestria atelierului. De la piese tehnice și prototipuri rezistente până la personalizări și cadouri handmade unicat — transformăm fiecare proiect în realitate.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">↑ TRIMITE UN PROIECT / FIȘIER 3D</a>
+          <a href="#portofoliu" class="btn btn-secondary">EXPLOREAZĂ PORTOFOLIUL ↓</a>
+        </div>
+        <div class="stats">
+          <div class="stat-card">
+            <strong>0.1mm</strong>
+            <span>Precizie Strat</span>
+          </div>
+          <div class="stat-card">
+            <strong>100%</strong>
+            <span>Personalizat</span>
+          </div>
+          <div class="stat-card">
+            <strong>24-72h</strong>
+            <span>Livrare Rapidă</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="model-card">
+          <div class="model-header">
+            <span><span class="dot"></span> MODEL: PIXI_ANVIL_3D.STL</span>
+            <span>TEMP: 215°C</span>
+          </div>
+          <div class="model-preview">
+            <div class="anvil">
+              <svg viewBox="0 0 120 120" fill="none">
+                <!-- Stars -->
+                <circle cx="20" cy="20" r="2" fill="#f97316" opacity="0.8"/>
+                <circle cx="100" cy="30" r="1.5" fill="#f97316" opacity="0.6"/>
+                <circle cx="90" cy="15" r="1" fill="#f97316" opacity="0.5"/>
+                <!-- Cube / layers -->
+                <rect x="40" y="25" width="40" height="12" rx="2" fill="#f97316" opacity="0.9"/>
+                <rect x="42" y="38" width="36" height="12" rx="2" fill="#fb923c" opacity="0.8"/>
+                <rect x="44" y="51" width="32" height="12" rx="2" fill="#fdba74" opacity="0.7"/>
+                <!-- Anvil base -->
+                <path d="M30 75 L90 75 L85 85 L35 85 Z" fill="#f97316" opacity="0.9"/>
+                <rect x="48" y="85" width="24" height="10" rx="2" fill="#ea580c"/>
+                <path d="M40 95 L80 95 L78 105 L42 105 Z" fill="#c2410c"/>
+                <!-- Sparks -->
+                <path d="M25 55 L15 45 M28 50 L18 42" stroke="#f97316" stroke-width="1.5" opacity="0.7"/>
+                <path d="M95 60 L105 50 M92 55 L102 48" stroke="#f97316" stroke-width="1.5" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="model-name">PIXIFORGE</div>
+          </div>
+          <div class="model-footer">
+            <span>MATERIAL: PLA+ / PETG / RESIN</span>
+            <span class="status">STATUS: READY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="servicii">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <div class="section-label">// 01. CAPABILITĂȚI DE PRODUCȚIE</div>
+          <h2 class="section-title">SERVICII & <span class="accent">SOLUȚII 3D</span></h2>
+        </div>
+        <p class="section-desc" style="margin:0;max-width:400px;">Combinăm rezistența pieselor tehnice printate industrial cu atenția pentru detalii a creațiilor personalizate și handmade.</p>
       </div>
 
-      <p class="font-poetic italic text-base text-alchemy-goldBright">
-        „Hai să creăm ceva frumos împreună”
-      </p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <div class="service-mod">MOD // 01</div>
+          <h3>PRINTARE 3D DE PRECIZIE</h3>
+          <p>Prototipuri funcționale, piese de schimb care nu se mai găsesc în comerț, componente tehnice, roți dințate și carcase proiectate să reziste.</p>
+          <ul class="service-list">
+            <li>Toleranțe dimensionale strânse (0.1mm)</li>
+            <li>Filamente tehnice: PETG, ABS/ASA, TPU</li>
+            <li>Prototip unicat sau producție serie mică</li>
+          </ul>
+        </div>
 
-      <div class="font-mono text-[11px]">
-        &copy; <span id="footer-year"></span> Claudia Miculescu • Sânnicolau Mare
+        <div class="service-card popular">
+          <span class="popular-badge">POPULAR</span>
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="service-mod">MOD // 02</div>
+          <h3>PERSONALIZĂRI LA COMANDĂ</h3>
+          <p>Brelocuri cu logo, plăcuțe gravate/în relief, trofee, suporturi și accesorii personalizate pentru casă, auto sau identitatea afacerii tale.</p>
+          <ul class="service-list">
+            <li>Printare multi-color cu logo sau text 3D</li>
+            <li>Accesorii auto, birou & organizatoare</li>
+            <li>Trofee, medalii și materiale promoționale</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M5 19l1 3 3-1M16 19l3 1 1-3"/></svg>
+          </div>
+          <div class="service-mod">MOD // 03</div>
+          <h3>CADOURI HANDMADE & ARTĂ 3D</h3>
+          <p>Figurine detaliate, decorțiuni unicat, lămpi litofanie și obiecte pictate și finisate manual cu atenție, acolo unde tehnologia prinde suflet.</p>
+          <ul class="service-list">
+            <li>Rășină UV de înaltă definiție (detalii fine)</li>
+            <li>Finisare, șlefuire și pictură manuală</li>
+            <li>Lămpi litofanie 3D cu fotografiile tale</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-actions">
+        <a href="#contact" class="btn btn-outline">CERE OFERTĂ PRINTARE 3D →</a>
+        <a href="#contact" class="btn btn-primary">PERSONALIZEAZĂ UN PROIECT →</a>
+        <a href="#contact" class="btn btn-outline">COMANDĂ UN CADOU UNIC →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section id="materiale">
+    <div class="container">
+      <div class="section-label">// 02. BAZĂ DE DATE MATERIALE</div>
+      <h2 class="section-title">SPECIFICAȚII & <span class="accent">MATERIALE</span></h2>
+      <p class="section-desc">Selectează un material din panoul de control de mai jos pentru a vedea caracteristicile tehnice și recomandările noastre pentru proiectul tău.</p>
+
+      <div class="materials-layout">
+        <div class="material-list" id="materialList">
+          <div class="material-item" data-id="0">
+            <div>
+              <h4>PLA+ (Polylactic Acid)</h4>
+              <small>ESTETICĂ · PROTOTIPURI · DECOR</small>
+            </div>
+            <span class="num">01</span>
+          </div>
+          <div class="material-item" data-id="1">
+            <div>
+              <h4>PETG (Industrial Grade)</h4>
+              <small>REZISTENȚĂ MECANICĂ · UZ ZILNIC</small>
+            </div>
+            <span class="num">02</span>
+          </div>
+          <div class="material-item" data-id="2">
+            <div>
+              <h4>ABS / ASA Tehnic</h4>
+              <small>TEMPERATURI ÎNALTE · AUTO & EXTERIOR</small>
+            </div>
+            <span class="num">03</span>
+          </div>
+          <div class="material-item" data-id="3">
+            <div>
+              <h4>TPU Flexibil (95A)</h4>
+              <small>ELASTICITATE · PROTECȚIE ȘOCURI</small>
+            </div>
+            <span class="num">04</span>
+          </div>
+          <div class="material-item active" data-id="4">
+            <div>
+              <h4>Rășină UV High-Detail</h4>
+              <small>FINISAJ ULTRA-FIN · FIGURINE</small>
+            </div>
+            <span class="num">05</span>
+          </div>
+        </div>
+
+        <div class="material-detail" id="materialDetail">
+          <div class="spec">SPEC // MAT-05-UV-RESIN</div>
+          <h3>Rășină UV High-Detail (Rezoluție Microscopică)</h3>
+          <div class="temp">TEMP. LUCRU: Până la 60°C</div>
+          <p>Printare stereolitografică (MSLA) cu straturi aproape invizibile ochiului liber. Perfectă pentru figurine de colecție, miniaturi complexe, bijuterii prototip și cadouri handmade care urmează să fie pictate manual.</p>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="bar-label"><span>REZISTENȚĂ MECANICĂ</span><span>60%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>REZISTENȚĂ TERMICĂ</span><span>55%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:55%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>FINEȚE DETALII & FINISAJ</span><span>99%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:99%"></div></div>
+            </div>
+          </div>
+          <div class="apps" id="materialApps">
+            <span>Figurine & Statuete</span>
+            <span>Miniaturi detaliate</span>
+            <span>Cadouri pictate manual</span>
+            <span>Modele artistice fine</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portofoliu">
+    <div class="container">
+      <div class="section-label">// 03. ARHIVA ATELIERULUI</div>
+      <h2 class="section-title">PROIECTE <span class="accent">FORJATE</span></h2>
+      <p class="section-desc">De la componente mecanice robuste până la figurine complexe și cadouri create la comandă.</p>
+
+      <div class="portfolio-tabs">
+        <button class="tab active">TOATE PROIECTELE</button>
+        <button class="tab">PRINTARE 3D</button>
+        <button class="tab">PERSONALIZĂRI</button>
+        <button class="tab">CADOURI HANDMADE</button>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="project-card">
+          <div class="project-preview">
+            <span class="tag">PRINTARE 3D · PETG</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="#f97316" stroke-width="2">
+              <circle cx="32" cy="32" r="20"/>
+              <circle cx="32" cy="32" r="8"/>
+              <path d="M32 12v8M32 44v8M12 32h8M44 32h8"/>
+              <path d="M18 18l6 6M40 40l6 6M18 46l6-6M40 24l6-6"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Angrenaje & Piese de Schimb</h3>
+            <p>Reproducere la scară 1:1 pentru roți dințate, cleme, capace și componente mecanice uzate, printate din PETG ranforsat.</p>
+            <a href="#contact">SOLICITĂ O PIESĂ SIMILARĂ →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-preview">
+            <span class="tag">PERSONALIZĂRI · MULTI-COLOR</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="#f97316" stroke-width="2">
+              <rect x="12" y="24" width="40" height="20" rx="4"/>
+              <text x="32" y="38" text-anchor="middle" fill="#f97316" font-size="8" font-weight="700" font-family="Inter">PIXIFORGE</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Brelocuri & Plăcuțe cu Logo 3D</h3>
+            <p>Brelocuri personalizate cu nume, număr auto sau sigla afacerii tale, realizate în relief cu contrast puternic.</p>
+            <a href="#contact">PERSONALIZEAZĂ UN MODEL →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-preview">
+            <span class="tag">HANDMADE · RĂȘINĂ UV</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="#f97316" stroke-width="2">
+              <path d="M32 8l8 20h20l-16 12 6 20-18-14-18 14 6-20-16-12h20z"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Figurine Fantasy & Colecție</h3>
+            <p>Statuete și personaje printate pe rășină de înaltă rezoluție, finisate și pictate manual cu accente metalice și de umbră.</p>
+            <a href="#contact">COMANDĂ O FIGURINĂ →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-preview">
+            <span class="tag">PRINTARE 3D · ABS / ASA</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="#f97316" stroke-width="2">
+              <rect x="14" y="18" width="36" height="28" rx="4"/>
+              <circle cx="24" cy="32" r="3"/>
+              <circle cx="40" cy="32" r="3"/>
+              <path d="M26 40h12"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Carcase Electronice & Suporturi</h3>
+            <p>Carcase la comandă pentru module electronice, senzori, unelte sau suporturi ergonomice de birou și atelier.</p>
+            <a href="#contact">TRIMITE DIMENSIUNILE →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-preview">
+            <span class="tag">HANDMADE · CADOU UNIC</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="#f97316" stroke-width="2">
+              <rect x="16" y="22" width="32" height="24" rx="2"/>
+              <path d="M16 30h32"/>
+              <circle cx="32" cy="42" r="4"/>
+              <path d="M28 22v-6h8v6"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Lămpi Litofanie cu Fotografie</h3>
+            <p>Fotografia ta transformată într-un panou 3D iluminat cald, un cadou memorabil care dezvăluie imaginea când este aprins.</p>
+            <a href="#contact">COMANDĂ CU POZA TA →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-preview">
+            <span class="tag">PERSONALIZĂRI · EVENIMENTE</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="#f97316" stroke-width="2">
+              <path d="M32 8l6 12h14l-11 9 4 14-13-9-13 9 4-14-11-9h14z"/>
+              <rect x="26" y="48" width="12" height="8" rx="1"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Trofee & Plăcuțe Personalizate</h3>
+            <p>Trofee pentru competiții, premii corporate, semne de birou și topere elegante cu finisaj metalic auriu sau cupru.</p>
+            <a href="#contact">CERE OFERTĂ PENTRU EVENIMENT →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="proces">
+    <div class="container">
+      <div class="section-label">// 04. FLUX DE PRODUCȚIE</div>
+      <h2 class="section-title">CUM <span class="accent">FUNCȚIONEAZĂ</span></h2>
+      <div class="steps" style="margin-top:40px;">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>TRIMIȚI SCHIȚA SAU FIȘIERUL STL/STEP</h3>
+          <p>Ne încarci fișierul 3D (.STL, .OBJ, .STEP) sau ne trimiți o poză/descriere a piesei ori cadoului pe care vrei să-l realizăm.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>CONFIGURĂM MATERIALUL ȘI OFERTA</h3>
+          <p>Analizăm geometria, îți recomandăm filamentul sau rășina optimă pentru rezistență și estetică, și îți trimitem prețul exact și termenul de execuție.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>PRINTĂM, FINISĂM ȘI LIVRĂM</h3>
+          <p>Piesa intră în producție la PixiForge, trece prin verificarea calității și finisare manuală, apoi ajunge la tine prin curier sau ridicare din Sânnicolau Mare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">// 05. INIȚIAZĂ UN PROIECT</div>
+      <h2 class="section-title">CONTACT & <span class="accent">CERERE OFERTĂ</span></h2>
+      <p class="section-desc">Ai un fișier pregătit sau doar o idee? Completează formularul sau contactează-ne direct.</p>
+
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h3>CONTACT DIRECT ATELIER</h3>
+          <div class="contact-person">Claudia Miculescu</div>
+          <div class="contact-row">
+            <div class="icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.85rem;">LOCAȚIE</strong>
+              Sânnicolau Mare (Livrare Națională)
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.85rem;">TELEFON / WHATSAPP</strong>
+              0733 829 983
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.85rem;">E-MAIL ATELIER</strong>
+              pixiforge@yahoo.com
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.85rem;">INSTAGRAM PORTOFOLIU</strong>
+              @pixi_forge
+            </div>
+          </div>
+          <div class="contact-quote">„Hai să creăm ceva frumos împreună”</div>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Solicitarea a fost înregistrată! (demo)');">
+          <div class="form-row">
+            <div class="form-group">
+              <label>NUMELE TĂU <span class="req">*</span></label>
+              <input type="text" placeholder="Ex: Andrei Popescu" required />
+            </div>
+            <div class="form-group">
+              <label>TELEFON SAU E-MAIL <span class="req">*</span></label>
+              <input type="text" placeholder="Ex: 07xx xxx xxx / email@domeniu.r" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>CATEGORIE PROIECT</label>
+            <select>
+              <option>Printare 3D de Precizie (prototip, piesă schimb, carcasă)</option>
+              <option>Personalizări (brelocuri, logo, accesorii)</option>
+              <option>Cadouri Handmade & Artă 3D</option>
+              <option>Trofee / Evenimente</option>
+              <option>Altceva</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>DESCRIERE DETALII / DIMENSIUNI / MATERIAL DORIT <span class="req">*</span></label>
+            <textarea placeholder="Descrie pe scurt piesa sau cadoul dorit, dimensiunile aproximative, culoarea sau numărul de bucăți..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>ATAȘEAZĂ FIȘIER 3D SAU IMAGINE (OPȚIONAL)</label>
+            <div class="upload-zone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              <div>Trage fișierul aici sau apasă pentru a răsfoi</div>
+              <div style="font-size:0.75rem;margin-top:6px;opacity:0.7;">Formate suportate: .STL, .OBJ, .STEP, .JPG, .PNG (Max. 25MB)</div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">⚡ TRANSMITE SOLICITAREA ÎN ATELIER</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>PIXIFORGE</strong>
+          <span>3D PRINTING · PERSONALIZĂRI · CADOURI HANDMADE</span>
+        </div>
+        <div class="footer-quote">„Hai să creăm ceva frumos împreună”</div>
+        <div class="footer-links">
+          <a href="#servicii">Servicii</a>
+          <a href="#materiale">Materiale</a>
+          <a href="#portofoliu">Portofoliu</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PixiForge · Claudia Miculescu · Sânnicolau Mare · Toate drepturile rezervate.</span>
+        <span>TEL: 0733 829 983 · IG: @pixi_forge</span>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== SCRIPTURI INTERACTIVE ==================== -->
   <script>
-    (function () {
-      // Actualizează anul în footer
-      const yearEl = document.getElementById('footer-year');
-      if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
-      }
-
-      // Meniu mobil
-      const mobileToggle = document.getElementById('mobile-toggle');
-      const mobileDrawer = document.getElementById('mobile-drawer');
-      const burgerIcon = document.getElementById('burger-icon');
-      const closeIcon = document.getElementById('close-icon');
-      const mobileLinks = document.querySelectorAll('.mobile-link');
-
-      if (mobileToggle && mobileDrawer) {
-        mobileToggle.addEventListener('click', () => {
-          const isHidden = mobileDrawer.classList.contains('hidden');
-          mobileDrawer.classList.toggle('hidden', !isHidden);
-          burgerIcon?.classList.toggle('hidden', isHidden);
-          closeIcon?.classList.toggle('hidden', !isHidden);
-          mobileToggle.setAttribute('aria-expanded', String(isHidden));
-        });
-
-        mobileLinks.forEach((link) => {
-          link.addEventListener('click', () => {
-            mobileDrawer.classList.add('hidden');
-            burgerIcon?.classList.remove('hidden');
-            closeIcon?.classList.add('hidden');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-
-      // Particule fine alchimice (praf de zână auriu & scântei calde de cupru) în Hero
-      const canvas = document.getElementById('alchemy-particles-canvas');
-      const heroSection = document.getElementById('hero');
-      if (canvas && heroSection) {
-        const ctx = canvas.getContext('2d');
-        let width = 0;
-        let height = 0;
-        let particles = [];
-
-        function setCanvasSize() {
-          width = canvas.width = heroSection.offsetWidth;
-          height = canvas.height = heroSection.offsetHeight;
-        }
-
-        class AlchemyParticle {
-          constructor(initial = false) {
-            this.reset(initial);
-          }
-          reset(initial = false) {
-            this.x = Math.random() * (width || 800);
-            this.y = initial ? Math.random() * (height || 500) : (height || 500) + 12;
-            this.radius = Math.random() * 2.2 + 0.8;
-            this.vy = -(Math.random() * 0.65 + 0.25);
-            this.vx = (Math.random() - 0.5) * 0.45;
-            this.alpha = Math.random() * 0.65 + 0.2;
-            this.fade = Math.random() * 0.0022 + 0.001;
-            const colors = ['#F4CE7A', '#E5B559', '#F27D26', '#7A916E'];
-            this.color = colors[Math.floor(Math.random() * colors.length)];
-          }
-          update() {
-            this.y += this.vy;
-            this.x += this.vx + Math.sin(this.y * 0.018) * 0.2;
-            this.alpha -= this.fade;
-            if (this.y < -12 || this.alpha <= 0.02) {
-              this.reset(false);
-            }
-          }
-          draw() {
-            if (!ctx) return;
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, this.alpha);
-            ctx.fillStyle = this.color;
-            ctx.shadowBlur = 8;
-            ctx.shadowColor = this.color;
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-
-        function initParticles() {
-          setCanvasSize();
-          const count = Math.min(48, Math.max(18, Math.floor((width * height) / 22000)));
-          particles = Array.from({ length: count }, () => new AlchemyParticle(true));
-        }
-
-        function animateParticles() {
-          if (ctx) {
-            ctx.clearRect(0, 0, width, height);
-            for (const p of particles) {
-              p.update();
-              p.draw();
-            }
-          }
-          requestAnimationFrame(animateParticles);
-        }
-
-        window.addEventListener('resize', setCanvasSize);
-        initParticles();
-        animateParticles();
-      }
-
-      // Selectorul interactiv de materiale: PETG, ABS, ASA, TPU, PLA+, Rășină UV
-      const materialSpecs = {
-        petg: {
-          tag: 'ECHILIBRU MECANIC & DURABILITATE',
-          title: 'PETG — Rezistență și tenacitate zilnică',
-          desc: 'Foarte apreciat pentru piese funcționale, suporturi și componente supuse solicitărilor uzuale. Oferă o bună aderență între straturi și rezistență sporită la șocuri față de PLA obișnuit.',
-          uses: 'Suporturi, carcase, piese de schimb funcționale și componente de uz zilnic.',
-          mech: 84,
-          temp: 76,
-          fine: 78
-        },
-        abs: {
-          tag: 'REZISTENȚĂ TERMICĂ RIDICATĂ',
-          title: 'ABS — Stabilitate la căldură și solicitări tehnice',
-          desc: 'Polimer tehnic clasic, potrivit pentru componente supuse temperaturilor mai ridicate și prelucrărilor mecanice ușoare, cu comportament solid în aplicații funcționale.',
-          uses: 'Carcase tehnice, piese interioare auto, elemente de montaj și prototipuri.',
-          mech: 88,
-          temp: 88,
-          fine: 74
-        },
-        asa: {
-          tag: 'REZISTENȚĂ LA UV & EXTERIOR',
-          title: 'ASA — Performanță în aer liber și soare puternic',
-          desc: 'Conceput pentru expunere îndelungată la radiații UV și intemperii fără îngălbenire sau fragilizare prematură, păstrând rezistența mecanică în medii dificile.',
-          uses: 'Accesorii auto exterioare, suporturi de grădină, senzori și carcase outdoor.',
-          mech: 88,
-          temp: 92,
-          fine: 75
-        },
-        tpu: {
-          tag: 'ELASTICITATE & ABSORBȚIE VIBRAȚII',
-          title: 'TPU — Flexibilitate și rezistență la uzură',
-          desc: 'Material elastic, plăcut la atingere și foarte rezistent la abraziune și îndoire repetată, ideal pentru elemente care amortizează șocurile sau etanșează.',
-          uses: 'Garnituri, manșoane, protecții de colț, amortizoare și piese flexibile.',
-          mech: 80,
-          temp: 70,
-          fine: 72
-        },
-        'pla': {
-          tag: 'PRECIZIE VIZUALĂ & NUANȚE FINE',
-          title: 'PLA+ — Estetică curată și detalii îngrijite',
-          desc: 'Alegerea excelentă pentru obiecte decorative, litofanii, cadouri și prototipuri de prezentare, cu o suprafață curată și o paletă bogată de culori și finisaje.',
-          uses: 'Lămpi litofanie, cadouri personalizate, organizatoare și piese de interior.',
-          mech: 70,
-          temp: 50,
-          fine: 90
-        },
-        resin: {
-          tag: 'MICRO-DETALII & SUPRAFAȚĂ NETEDĂ',
-          title: 'Rășină UV — Finețe ridicată pentru piese complexe',
-          desc: 'Ideală pentru piese cu geometrii fine și detalii subtile unde suprafața netedă și conturul precis fac diferența.',
-          uses: 'Figurine de finețe, miniaturi, accente decorative și piese de detaliu.',
-          mech: 64,
-          temp: 60,
-          fine: 99
-        }
-      };
-
-      const matTabs = document.querySelectorAll('.mat-tab');
-      matTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const key = tab.getAttribute('data-mat');
-          const spec = materialSpecs[key];
-          if (!spec) return;
-
-          matTabs.forEach((t) => {
-            t.className = 'mat-tab px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-foundry-surface text-ivory-gilded/80 border border-foundry-border hover:border-alchemy-gold/50 transition cursor-pointer';
-          });
-          tab.className = 'mat-tab px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-gradient-to-r from-alchemy-gold to-alchemy-copper text-foundry-charcoal transition cursor-pointer';
-
-          document.getElementById('spec-tag').textContent = spec.tag;
-          document.getElementById('spec-title').textContent = spec.title;
-          document.getElementById('spec-desc').textContent = spec.desc;
-          document.getElementById('spec-uses').textContent = spec.uses;
-
-          document.getElementById('spec-mech-val').textContent = spec.mech + '%';
-          document.getElementById('spec-mech-bar').style.width = spec.mech + '%';
-
-          document.getElementById('spec-temp-val').textContent = spec.temp + '%';
-          document.getElementById('spec-temp-bar').style.width = spec.temp + '%';
-
-          document.getElementById('spec-fine-val').textContent = spec.fine + '%';
-          document.getElementById('spec-fine-bar').style.width = spec.fine + '%';
-        });
-      });
-
-      // Filtrare portofoliu
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const galleryItems = document.querySelectorAll('.gallery-item');
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-
-          filterBtns.forEach((b) => {
-            b.className = 'filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-foundry-surface text-ivory-gilded/85 border border-foundry-border hover:border-alchemy-gold transition cursor-pointer';
-          });
-          btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold btn-alchemy transition cursor-pointer';
-
-          galleryItems.forEach((item) => {
-            const cat = item.getAttribute('data-cat');
-            if (filter === 'all' || cat === filter) {
-              item.classList.remove('is-hidden');
-            } else {
-              item.classList.add('is-hidden');
-            }
-          });
-        });
-      });
-
-      // Afișare fișier selectat în formular
-      const offerFile = document.getElementById('offer-file');
-      const offerFileInfo = document.getElementById('offer-file-info');
-      if (offerFile && offerFileInfo) {
-        offerFile.addEventListener('change', () => {
-          if (offerFile.files && offerFile.files.length > 0) {
-            const f = offerFile.files[0];
-            const kb = Math.max(1, Math.round(f.size / 1024));
-            offerFileInfo.textContent = `Fișier pregătit: ${f.name} (${kb} KB)`;
-            offerFileInfo.classList.remove('hidden');
-          } else {
-            offerFileInfo.textContent = '';
-            offerFileInfo.classList.add('hidden');
-          }
-        });
-      }
-
-      // Trimitere formular cerere ofertă
-      const quoteForm = document.getElementById('pixiforge-quote-form');
-      const errorBox = document.getElementById('offer-error-box');
-      const successBox = document.getElementById('offer-success-box');
-
-      if (quoteForm) {
-        quoteForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-
-          const realm = document.getElementById('offer-realm').value;
-          const name = document.getElementById('offer-name').value.trim();
-          const contact = document.getElementById('offer-contact').value.trim();
-          const message = document.getElementById('offer-message').value.trim();
-          const fileName = offerFile && offerFile.files && offerFile.files[0] ? offerFile.files[0].name : 'Niciun fișier atașat';
-
-          if (!name || !contact || !message) {
-            errorBox?.classList.remove('hidden');
-            successBox?.classList.add('hidden');
-            return;
-          }
-
-          errorBox?.classList.add('hidden');
-          successBox?.classList.remove('hidden');
-
-          const subject = encodeURIComponent(`Cerere ofertă PixiForge — ${name}`);
-          const body = encodeURIComponent(
-            `Nume: ${name}\nContact: ${contact}\nCategorie: ${realm}\nFișier selectat: ${fileName}\n\nDetalii proiect:\n${message}`
-          );
-
-          try {
-            window.location.href = `mailto:pixiforge@yahoo.com?subject=${subject}&body=${body}`;
-          } catch (err) {
-            console.error('Nu s-a putut deschide clientul de e-mail:', err);
-          }
-        });
-      }
-    })();
-
-    /**
-     * Selectează direcția din formular și derulează spre secțiunea de contact.
-     */
-    function selectOfferRealm(realmValue) {
-      const realmSelect = document.getElementById('offer-realm');
-      if (realmSelect) {
-        realmSelect.value = realmValue;
-      }
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    // Particles
+    const particlesEl = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDelay = Math.random() * 10 + 's';
+      p.style.animationDuration = 8 + Math.random() * 10 + 's';
+      particlesEl.appendChild(p);
     }
 
-    /**
-     * Pre-completează categoria și prefixul mesajului dintr-un card de serviciu.
-     */
-    function prefillFromCard(realmValue, prefixText) {
-      const realmSelect = document.getElementById('offer-realm');
-      if (realmSelect) {
-        realmSelect.value = realmValue;
+    // Materials data
+    const materials = [
+      {
+        spec: 'SPEC // MAT-01-PLA-PLUS',
+        title: 'PLA+ (Polylactic Acid)',
+        temp: 'TEMP. LUCRU: 190–220°C',
+        desc: 'Material biodegradabil, ușor de printat, cu finisaj mat sau semi-lucios. Ideal pentru prototipuri estetice, decor, figurine și obiecte care nu sunt expuse la temperaturi ridicate sau stres mecanic intens.',
+        bars: [45, 40, 85],
+        apps: ['Prototipuri estetice', 'Decor interior', 'Figurine simple', 'Obiecte educaționale']
+      },
+      {
+        spec: 'SPEC // MAT-02-PETG',
+        title: 'PETG (Industrial Grade)',
+        temp: 'TEMP. LUCRU: 230–250°C',
+        desc: 'Combinație excelentă între rezistență mecanică, flexibilitate moderată și rezistență chimică. Perfect pentru piese de uz zilnic, carcase, suporturi și componente care trebuie să dureze.',
+        bars: [80, 70, 75],
+        apps: ['Piese de schimb', 'Carcase tehnice', 'Suporturi', 'Producție serie mică']
+      },
+      {
+        spec: 'SPEC // MAT-03-ABS-ASA',
+        title: 'ABS / ASA Tehnic',
+        temp: 'TEMP. LUCRU: 240–260°C',
+        desc: 'Materiale de înaltă performanță pentru aplicații outdoor și auto. ASA oferă rezistență UV excelentă, iar ABS este clasic pentru piese tehnice cu temperaturi ridicate.',
+        bars: [85, 90, 70],
+        apps: ['Piese auto', 'Componente exterior', 'Carcase electronice', 'Prototipuri funcționale']
+      },
+      {
+        spec: 'SPEC // MAT-04-TPU-95A',
+        title: 'TPU Flexibil (95A)',
+        temp: 'TEMP. LUCRU: 220–240°C',
+        desc: 'Elastomer termoplastic cu duritate 95A – suficient de flexibil pentru amortizare și protecție, dar suficient de rigid pentru a menține forma. Ideal pentru protectori, garnituri și piese elastice.',
+        bars: [55, 50, 65],
+        apps: ['Protectoare telefon', 'Garnituri', 'Amortizoare', 'Piese elastice']
+      },
+      {
+        spec: 'SPEC // MAT-05-UV-RESIN',
+        title: 'Rășină UV High-Detail (Rezoluție Microscopică)',
+        temp: 'TEMP. LUCRU: Până la 60°C',
+        desc: 'Printare stereolitografică (MSLA) cu straturi aproape invizibile ochiului liber. Perfectă pentru figurine de colecție, miniaturi complexe, bijuterii prototip și cadouri handmade care urmează să fie pictate manual.',
+        bars: [60, 55, 99],
+        apps: ['Figurine & Statuete', 'Miniaturi detaliate', 'Cadouri pictate manual', 'Modele artistice fine']
       }
-      const msgInput = document.getElementById('offer-message');
-      if (msgInput && prefixText && !msgInput.value.includes(prefixText)) {
-        msgInput.value = prefixText + msgInput.value;
-      }
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-    }
+    ];
+
+    const list = document.getElementById('materialList');
+    const detail = document.getElementById('materialDetail');
+
+    list.querySelectorAll('.material-item').forEach(item => {
+      item.addEventListener('click', () => {
+        list.querySelectorAll('.material-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        const m = materials[+item.dataset.id];
+        detail.innerHTML = `
+          <div class="spec">${m.spec}</div>
+          <h3>${m.title}</h3>
+          <div class="temp">${m.temp}</div>
+          <p>${m.desc}</p>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="bar-label"><span>REZISTENȚĂ MECANICĂ</span><span>${m.bars[0]}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${m.bars[0]}%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>REZISTENȚĂ TERMICĂ</span><span>${m.bars[1]}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${m.bars[1]}%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>FINEȚE DETALII & FINISAJ</span><span>${m.bars[2]}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${m.bars[2]}%"></div></div>
+            </div>
+          </div>
+          <div class="apps">${m.apps.map(a => `<span>${a}</span>`).join('')}</div>
+        `;
+      });
+    });
+
+    // Portfolio tabs (visual only)
+    document.querySelectorAll('.portfolio-tabs .tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.portfolio-tabs .tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
   </script>
 </body>
 </html>
